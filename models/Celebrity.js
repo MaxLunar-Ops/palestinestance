@@ -14,6 +14,7 @@ const CelebritySchema = new mongoose.Schema({
     type: String,
     enum: ['pro', 'neutral', 'against'],
     required: true,
+    index: true,
   },
   sources: {
     type: [String],
@@ -27,6 +28,7 @@ const CelebritySchema = new mongoose.Schema({
     type: Number,
     min: 0,
     max: 100,
+    index: true,
   },
   status: {
     type: String,
@@ -45,6 +47,15 @@ const CelebritySchema = new mongoose.Schema({
   disputes: {
     type: Number,
     default: 0,
+  },
+  featured: {
+    type: Boolean,
+    default: false,
+    index: true,
+  },
+  summary: {
+    type: String,
+    default: '',
   },
 }, {
   timestamps: true,
